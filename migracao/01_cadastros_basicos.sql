@@ -1,6 +1,8 @@
 -- Este script insere os dados básicos no banco de dados.
 -- Executar este script não afetará os dados já existentes.
 
+USE `NOME_DO_BANCO`;
+
 SET NAMES utf8mb4;
 
 -- especie (specie)

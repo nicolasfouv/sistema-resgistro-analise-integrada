@@ -21,10 +21,10 @@ export declare const createGpsTrackingInputSchema: z.ZodObject<{
     liveAnimalId: z.ZodNumber;
     assigneeId: z.ZodNumber;
     note: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    startDate: z.ZodString;
-    endDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     trackingDeviceId: z.ZodNumber;
     stageId: z.ZodNumber;
+    startDate: z.ZodString;
+    endDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     monitoredDays: z.ZodNumber;
     locationPoints: z.ZodNumber;
     livingArea: z.ZodNumber;
@@ -38,10 +38,10 @@ export declare const updateGpsTrackingInputSchema: z.ZodObject<{
     liveAnimalId: z.ZodNumber;
     assigneeId: z.ZodNumber;
     note: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    startDate: z.ZodString;
-    endDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     trackingDeviceId: z.ZodNumber;
     stageId: z.ZodNumber;
+    startDate: z.ZodString;
+    endDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     monitoredDays: z.ZodNumber;
     locationPoints: z.ZodNumber;
     livingArea: z.ZodNumber;

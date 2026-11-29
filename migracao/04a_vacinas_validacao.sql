@@ -10,3 +10,5 @@ AND NOT EXISTS (
 	SELECT 1 FROM NOME_DO_BANCO.animal_vivo b
     WHERE lower(trim(b.nome)) = lower(trim(a.Nome_Animal))
 );
+
+-- Incluir o script para a verificação do responsável
