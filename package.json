@@ -8,7 +8,7 @@
     "dev:frontend": "npm run dev --workspace=srf-frontend",
     "build:shared": "npm run build --workspace=srf-shared-types",
     "build": "npm run build:shared && npm run build --workspace=srf-backend && npm run build --workspace=srf-frontend",
-    "migracao:split": "node migracao/split-planilhas.mjs"
+    "migracao:split": "node migracao/split_planilhas.mjs"
   },
   "workspaces": [
     "srf-backend",
