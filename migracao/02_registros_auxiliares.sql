@@ -1,3 +1,5 @@
+USE NOME_DO_BANCO;
+
 SET SESSION sql_mode = concat(@@sql_mode, ',NO_AUTO_VALUE_ON_ZERO');
 
 INSERT INTO veterinario (id, nome)

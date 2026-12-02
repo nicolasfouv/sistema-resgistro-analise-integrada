@@ -7,10 +7,7 @@ USE `NOME_DO_BANCO`;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
  
--- =============================================================================
 -- 1) TABELAS DE APOIO SIMPLES (id + nome)
--- =============================================================================
- 
 CREATE TABLE `_prisma_migrations` (
   `id` varchar(36) NOT NULL,
   `checksum` varchar(64) NOT NULL,
@@ -125,10 +122,7 @@ CREATE TABLE `enum_etapa` (
   UNIQUE KEY `nome` (`nome`)
 ) ENGINE=InnoDB;
  
--- =============================================================================
--- 2) ENUMS (id + nome)
--- =============================================================================
- 
+-- 2) ENUMS (id + nome) 
 CREATE TABLE `enum_condicao_reprodutiva`  (`id` int NOT NULL AUTO_INCREMENT, `nome` varchar(191) NOT NULL, PRIMARY KEY (`id`)) ENGINE=InnoDB;
 CREATE TABLE `enum_estado_clinico`        (`id` int NOT NULL AUTO_INCREMENT, `nome` varchar(191) NOT NULL, PRIMARY KEY (`id`)) ENGINE=InnoDB;
 CREATE TABLE `enum_estado_corporal`       (`id` int NOT NULL AUTO_INCREMENT, `nome` varchar(191) NOT NULL, PRIMARY KEY (`id`)) ENGINE=InnoDB;
@@ -157,10 +151,7 @@ CREATE TABLE `enum_nivel_acesso` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB;
  
--- =============================================================================
--- 3) USUÁRIOS, PERMISSÕES E FORMULÁRIOS
--- =============================================================================
- 
+-- 3) USUÁRIOS, PERMISSÕES E FORMULÁRIOS 
 CREATE TABLE `funcao` (
   `id` varchar(191) NOT NULL,
   `nome` varchar(191) NOT NULL,
@@ -279,10 +270,7 @@ CREATE TABLE `token_redefinicao_senha` (
   CONSTRAINT `token_redefinicao_senha_id_usuario_fkey` FOREIGN KEY (`id_usuario`) REFERENCES `usuario` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
  
--- =============================================================================
--- 4) TUTORES, ANIMAIS VIVOS E ENTREVISTAS
--- =============================================================================
- 
+-- 4) TUTORES, ANIMAIS VIVOS E ENTREVISTAS 
 CREATE TABLE `tutor` (
   `id` int NOT NULL AUTO_INCREMENT,
   `nome` varchar(191) NOT NULL,
@@ -380,10 +368,7 @@ CREATE TABLE `resposta_tutor` (
   CONSTRAINT `resposta_tutor_id_pergunta_tutor_fkey` FOREIGN KEY (`id_pergunta_tutor`) REFERENCES `pergunta_tutor` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
  
--- =============================================================================
 -- 5) RASTREIO GPS
--- =============================================================================
- 
 CREATE TABLE `rastreio_gps` (
   `id` int NOT NULL AUTO_INCREMENT,
   `id_animal_vivo` int NOT NULL,
@@ -410,10 +395,7 @@ CREATE TABLE `rastreio_gps` (
   CONSTRAINT `fk_rastreio_gps_etapa` FOREIGN KEY (`id_etapa`) REFERENCES `enum_etapa` (`id`)
 ) ENGINE=InnoDB;
  
--- =============================================================================
--- 6) VISITA VETERINÁRIA E DERIVADOS
--- =============================================================================
- 
+-- 6) VISITA VETERINÁRIA E DERIVADOS 
 CREATE TABLE `visita_veterinaria` (
   `id` int NOT NULL AUTO_INCREMENT,
   `id_animal_vivo` int NOT NULL,
@@ -596,8 +578,6 @@ CREATE TABLE `alocacao_amostra_veterinario` (
   CONSTRAINT `alocacao_amostra_veterinario_id_visita_veterinaria_fkey` FOREIGN KEY (`id_visita_veterinaria`) REFERENCES `visita_veterinaria` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
  
--- ATENÇÃO: o unique original era (alocacao, armazenamento). Com a troca de
--- armazenamento por destino, o equivalente é (alocacao, destino).
 CREATE TABLE `envio_amostra_veterinario` (
   `id` int NOT NULL AUTO_INCREMENT,
   `id_alocacao_amostra_veterinario` int NOT NULL,
@@ -662,10 +642,7 @@ CREATE TABLE `vermifugacao` (
   CONSTRAINT `vermifugacao_id_visita_veterinaria_fkey` FOREIGN KEY (`id_visita_veterinaria`) REFERENCES `visita_veterinaria` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
  
--- =============================================================================
 -- 7) ANIMAIS MORTOS E NECRÓPSIA
--- =============================================================================
- 
 CREATE TABLE `animal_morto` (
   `id` int NOT NULL AUTO_INCREMENT,
   `codigo` varchar(191) NOT NULL,
@@ -741,7 +718,6 @@ CREATE TABLE `alocacao_amostra_necropsia` (
   CONSTRAINT `alocacao_amostra_necropsia_id_tipo_amostra_fkey` FOREIGN KEY (`id_tipo_amostra`) REFERENCES `tipo_amostra_necropsia` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
  
--- ATENÇÃO: mesmo ajuste do envio veterinário: unique (alocacao, destino).
 CREATE TABLE `envio_amostra_necropsia` (
   `id` int NOT NULL AUTO_INCREMENT,
   `id_alocacao_amostra_necropsia` int NOT NULL,
@@ -779,7 +755,6 @@ CREATE TABLE `analise_ectoparasito_necropsia` (
   CONSTRAINT `fk_analise_ectoparasito_necropsia_responsavel` FOREIGN KEY (`id_responsavel`) REFERENCES `veterinario` (`id`)
 ) ENGINE=InnoDB;
  
--- A localização saiu de analise_helminto e passou para alocacao_helminto (N:N)
 CREATE TABLE `analise_helminto` (
   `id` int NOT NULL AUTO_INCREMENT,
   `id_necropsia` int NOT NULL,
@@ -856,11 +831,7 @@ CREATE TABLE `resultado_qpcr` (
  
 SET FOREIGN_KEY_CHECKS = 1;
  
--- =============================================================================
 -- 8) DADOS INICIAIS
--- =============================================================================
- 
--- Controle do Prisma (mantido como no dump; remova se não usar `prisma migrate`)
 INSERT INTO `_prisma_migrations` VALUES
 ('36f92a31-9af7-4060-b73f-0d09e4b9937b','e6dd744191823d5b7335818807b486d4428c63675ec483556a17074f895f1b03','2026-03-05 13:21:53.570','20260305132136_system_template_structure',NULL,NULL,'2026-03-05 13:21:36.792',1),
 ('4589c10a-ea15-4404-9137-63e0db146f08','9c99d9b3651b8a43375a3a86849dee8cd866a75b8e7aa679df9858e0e4ac788a','2026-03-06 12:18:05.727','20260306121804_fix_card_link_is_optional',NULL,NULL,'2026-03-06 12:18:04.492',1),
@@ -969,9 +940,7 @@ INSERT INTO `enum_genero` (`id`, `nome`) VALUES ('1', 'Mulher');
 INSERT INTO `enum_genero` (`id`, `nome`) VALUES ('2', 'Homem');
 INSERT INTO `enum_genero` (`id`, `nome`) VALUES ('3', 'Outro');
 
--- =============================================================================
 -- 9) CONFERÊNCIA RÁPIDA (opcional)
--- =============================================================================
 -- SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'srf';
 -- SELECT 'usuario' t, COUNT(*) n FROM usuario UNION ALL
 -- SELECT 'formulario', COUNT(*) FROM formulario UNION ALL
